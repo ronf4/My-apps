@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Курсы для PM</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--tx:#1a2238;--mut:#667;--ac:#2f5bea;--ok:#1a9d5a;--warn:#b26a00}
+@media(prefers-color-scheme:dark){:root{--bg:#10141f;--card:#1b2133;--tx:#eef1fa;--mut:#9aa3bd;--ac:#7b9bff;--ok:#4cd08c;--warn:#f0b050}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 -apple-system,system-ui,sans-serif;padding:16px;max-width:640px;margin:auto}
+h1{font-size:24px;margin:8px 0 4px}
+.sub{color:var(--mut);margin:0 0 16px}
+.bar{height:10px;background:var(--card);border-radius:6px;overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.cnt{color:var(--mut);font-size:14px;margin-bottom:16px}
+.card{background:var(--card);border-radius:14px;padding:14px;margin-bottom:12px}
+.card label{display:flex;gap:12px;align-items:flex-start}
+.card input{width:24px;height:24px;flex:none;margin-top:2px;accent-color:var(--ok)}
+.t{font-weight:600}
+.m{font-size:14px;color:var(--mut);margin:4px 0 8px}
+a.go{display:inline-block;background:var(--ac);color:#fff;text-decoration:none;padding:8px 14px;border-radius:10px;font-size:15px}
+.done .t{text-decoration:line-through;opacity:.6}
+.tag{font-size:12px;border-radius:6px;padding:2px 7px;margin-left:6px;background:rgba(26,157,90,.15);color:var(--ok)}
+.tag.p{background:rgba(178,106,0,.15);color:var(--warn)}
+h2{font-size:18px;margin:24px 0 8px}
+.todo{color:var(--mut);font-size:14px;padding-left:20px}
+</style>
+</head>
+<body>
+<h1>Курсы для проджект-менеджера</h1>
+<p class="sub">Порядок прохождения. Отмечай галочкой — прогресс сохранится в телефоне.</p>
+<div class="bar"><i id="b"></i></div>
+<div class="cnt" id="c">Пройдено: 0 из 7</div>
+
+<div class="card"><label><input type="checkbox" data-k="1"><div>
+<div class="t">1. Agile и Scrum, основы<span class="tag">бесплатно</span></div>
+<div class="m">Simplilearn SkillUP. Самый быстрый старт.</div>
+<a class="go" href="https://www.simplilearn.com/free-agile-scrum-foundations-course-skillup">Открыть</a></div></label></div>
+
+<div class="card"><label><input type="checkbox" data-k="2"><div>
+<div class="t">2. Управление рисками<span class="tag">бесплатно</span></div>
+<div class="m">Simplilearn SkillUP. Доступ 90 дней после прохождения.</div>
+<a class="go" href="https://www.simplilearn.com/free-risk-management-course-skillup">Открыть</a></div></label></div>
+
+<div class="card"><label><input type="checkbox" data-k="3"><div>
+<div class="t">3. Риски и управление проектами<span class="tag">бесплатно</span></div>
+<div class="m">Simplilearn SkillUP, для новичков. По их описанию, сертификат бесплатный.</div>
+<a class="go" href="https://www.simplilearn.com/free-risk-and-project-management-course-skillup">Открыть</a></div></label></div>
+
+<div class="card"><label><input type="checkbox" data-k="4"><div>
+<div class="t">4. Agile Software Development<span class="tag">бесплатно</span></div>
+<div class="m">freeCodeCamp, видео: события Scrum, Definition of Done, бэклог.</div>
+<a class="go" href="https://classcentral.com/course/freecodecamp-agile-software-development-56993">Открыть</a></div></label></div>
+
+<div class="card"><label><input type="checkbox" data-k="5"><div>
+<div class="t">5. Generative AI для руководителей (IBM)<span class="tag">1-й курс бесплатно</span></div>
+<div class="m">Три курса на Coursera. IBM пишет, что первый бесплатный; сертификат платный.</div>
+<a class="go" href="https://www.coursera.org/specializations/generative-ai-for-executives-and-business-leaders">Открыть</a></div></label></div>
+
+<div class="card"><label><input type="checkbox" data-k="6"><div>
+<div class="t">6. Google Project Management, курсы 1–2<span class="tag p">пробный период</span></div>
+<div class="m">Coursera. 7 дней бесплатно, потом $49 в месяц. Бесплатный просмотр без сертификата возможен, не проверено.</div>
+<a class="go" href="https://www.coursera.org/professional-certificates/google-project-management">Открыть</a></div></label></div>
+
+<div class="card"><label><input type="checkbox" data-k="7"><div>
+<div class="t">7. Google Project Management, курсы 3–6<span class="tag p">пробный период</span></div>
+<div class="m">Планирование, бюджет и риски, выполнение, лидерство. Условия те же.</div>
+<a class="go" href="https://www.coursera.org/professional-certificates/google-project-management">Открыть</a></div></label></div>
+
+<h2>Ещё не проверено</h2>
+<ul class="todo">
+<li>Jira Project Management (Learn Skills Daily)</li>
+<li>Power BI Data Analysis (Learn Skills Daily)</li>
+<li>Project Cost Management (OnlinePMCourses)</li>
+<li>Project Quality Management (OnlinePMCourses)</li>
+<li>Business Analysis and CBAP (Simplilearn)</li>
+</ul>
+
+<script>
+(function(){
+var K="pm-courses",s={};
+try{s=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+var boxes=document.querySelectorAll("input[data-k]");
+function upd(){
+var n=0;
+boxes.forEach(function(x){
+var on=x.checked;if(on)n++;
+x.closest(".card").classList.toggle("done",on);
+});
+document.getElementById("c").textContent="Пройдено: "+n+" из "+boxes.length;
+document.getElementById("b").style.width=(n/boxes.length*100)+"%";
+}
+boxes.forEach(function(x){
+x.checked=!!s[x.dataset.k];
+x.addEventListener("change",function(){
+s[x.dataset.k]=x.checked;
+try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}
+upd();
+});
+});
+upd();
+})();
+</script>
+</body>
+</html>
