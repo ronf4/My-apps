@@ -257,3 +257,20 @@ for _p in _pts:
     _a, _b = _p.split(",")
     _vs += '<circle cx="%s" cy="%s" r="3.5" fill="var(--ok)"/>' % (_a, _b)
 SVG["velocity"] = svg(170, _vs + tx(170, 164, "Очки истории, закрытые за спринт (значения со слайда приблизительные)", "m", "middle", 8.5), "График скорости команды velocity по шести спринтам")
+
+# Affinity / футболки
+_sz = ["XS", "S", "M", "L", "XL"]
+_sh = ""
+for _i, _s in enumerate(_sz):
+    _w = 36 + _i * 8
+    _x = 14 + sum(36 + k * 8 + 14 for k in range(_i))
+    _h = 30 + _i * 7
+    _y = 92 - _h
+    _sh += '<path d="M%d %d l%d -6 q%d 8 %d 0 l%d 6 l-8 12 l-6 -3 l0 %d l-%d 0 l0 -%d l-6 3 z" class="b"/>' % (_x, _y + 6, _w * 0.28, _w * 0.22, _w * 0.22, _w * 0.28, _h - 12, _w * 0.72 - 0, _h - 12) if False else '<rect x="%d" y="%d" width="%d" height="%d" rx="6" class="%s"/>' % (_x, _y, _w, _h, "g" if _i < 2 else ("w" if _i == 2 else "b"))
+    _sh += tx(_x + _w / 2, _y + _h / 2 + 4, _s, "", "middle", 11, True)
+_mx = 14 + sum(36 + k * 8 + 14 for k in range(2))
+_sh += '<line x1="%d" y1="14" x2="%d" y2="100" stroke="#d98f1f" stroke-width="2"/><line x1="%d" y1="14" x2="%d" y2="100" stroke="#d98f1f" stroke-width="2"/>' % (_mx - 7, _mx - 7, _mx + 52 + 7, _mx + 52 + 7)
+_sh += tx(60, 14, "Small (малые)", "m", "middle", 10) + tx(270, 14, "Large (большие)", "m", "middle", 10)
+_sh += tx(170, 120, "1) быстро разложить истории по размерам  2) назначить оценки группам", "m", "middle", 9)
+_sh += tx(170, 133, "3) пересортировать, если история оказалась не в той группе", "m", "middle", 9)
+SVG["affinity"] = svg(142, _sh, "Affinity Estimation: размеры XS, S, M, L, XL, малые и большие истории")

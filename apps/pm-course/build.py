@@ -93,7 +93,7 @@ DEEP[5] = (
 <li><b>Velocity</b> — среднее число очков, закрытых за спринт. Полезна, когда накопилось несколько спринтов данных.</li></ul>""",
   [("Story Point (Martin Fowler)","https://martinfowler.com/bliki/StoryPoint.html"),("Числа Фибоначчи в оценке (Atlassian)","https://www.atlassian.com/agile/project-management/fibonacci-story-points"),("Planning Poker (New Relic)","https://docs.newrelic.com/docs/agile-handbook/sprint-mechanics/planning-poker.md"),("Agile estimation techniques (Parabol)","https://www.parabol.co/blog/agile-estimation-techniques/"),("Оценка бэклога (Perficient)","https://blogs.perficient.com/2012/06/25/agile-estimation-and-planning-part-3")]) +
  D("Affinity Estimation и размеры футболок",
-  """<ul>
+  """[[affinity]]<ul>
 <li>Метод быстрый, когда историй много. Группам дают размеры футболок вместо очков.</li>
 <li><b>Тихая сортировка:</b> участники сначала молча раскладывают истории от меньших к большим, потом вместе проверяют группы и спорные переносят. Записывай размер и одну фразу «почему» (риск, зависимость, неизвестное).</li>
 <li>Вопрос всегда относительный: «ближе к Small или к Large по сравнению с тем, что уже оценили?»</li>
