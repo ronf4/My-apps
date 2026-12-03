@@ -239,3 +239,21 @@ _pl += box(250, 52, 86, 84, "1 Цель спринта|2 Бэклог|сприн
 _pl += arrow(154, 94, 162, 94) + arrow(238, 94, 250, 94)
 _pl += tx(200, 150, "встреча:|2 часа на неделю", "m", "middle", 9) + tx(293, 150, "Результат", "m", "middle", 9)
 SVG["plan"] = svg(192, _pl, "Планирование спринта: вход, три действия, результат")
+
+# Velocity
+_v = [40, 49, 60, 58, 62, 65]
+_x0, _x1, _y0, _y1 = 40, 320, 130, 18  # 0..70
+def _yy(v): return _y0 - (_y0 - _y1) * v / 70.0
+_vs = ""
+for _g in (0, 20, 40, 60):
+    _vs += '<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" stroke="var(--ln)"/>' % (_x0, _yy(_g), _x1, _yy(_g)) + tx(32, _yy(_g) + 3, str(_g), "m", "end", 9)
+_pts = []
+for _i, _val in enumerate(_v):
+    _x = _x0 + 20 + _i * 48
+    _pts.append("%d,%.1f" % (_x, _yy(_val)))
+    _vs += tx(_x, 146, "Спринт %d" % (_i + 1), "m", "middle", 9) + tx(_x, _yy(_val) - 8, str(_val), "", "middle", 9, True)
+_vs += '<polyline points="%s" class="plg"/>' % " ".join(_pts)
+for _p in _pts:
+    _a, _b = _p.split(",")
+    _vs += '<circle cx="%s" cy="%s" r="3.5" fill="var(--ok)"/>' % (_a, _b)
+SVG["velocity"] = svg(170, _vs + tx(170, 164, "Очки истории, закрытые за спринт (значения со слайда приблизительные)", "m", "middle", 8.5), "График скорости команды velocity по шести спринтам")
