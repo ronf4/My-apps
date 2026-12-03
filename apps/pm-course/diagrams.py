@@ -312,3 +312,17 @@ for _i, (_n, _e) in enumerate(_items):
 _pb += '<line x1="20" y1="186" x2="20" y2="46" stroke="#d98f1f" stroke-width="3" marker-end="url(#ar)"/>' + tx(20, 200, "важнее", "m", "middle", 8.5)
 _pb += tx(176, 200, "Бэклог продукта: сверху самое ценное", "m", "middle", 9)
 SVG["pbl"] = svg(208, _pb, "Бэклог продукта: владелец продукта расставляет приоритет, команда оценивает")
+
+# SCM: ветки
+_s = '<line x1="90" y1="14" x2="90" y2="196" stroke="#2f5bea" stroke-width="3"/>'
+_s += tx(90, 10, "MAINLINE: главная версия", "", "middle", 9, True)
+_s += '<path d="M90 50 C90 62 200 62 200 78" fill="none" stroke="#d98f1f" stroke-width="2.5" marker-end="url(#ar)"/>'
+_s += '<line x1="200" y1="78" x2="200" y2="150" stroke="#d98f1f" stroke-width="2.5"/>'
+_s += '<path d="M200 150 C200 165 90 160 90 178" fill="none" stroke="#5fb04a" stroke-width="2.5" stroke-dasharray="5 3" marker-end="url(#ar)"/>'
+_s += tx(200, 96, "BRANCH: ветка", "", "middle", 9, True)
+_s += box(172, 104, 56, 16, "V1.0", "w", 9) + box(172, 126, 56, 16, "V1.1", "w", 9)
+_s += tx(10, 46, "CHECKOUT:|взять копию", "m", "start", 8.5)
+_s += tx(214, 168, "MERGE: влить|ветку обратно", "m", "start", 8.5)
+_s += '<circle cx="90" cy="190" r="6" fill="#2f5bea"/>' + tx(104, 193, "HEAD: последняя версия", "m", "start", 8.5)
+_s += tx(240, 108, "в ветке готовят|релиз и помечают|версии (LABEL)", "m", "start", 8.5)
+SVG["scm"] = svg(206, _s, "Схема управления конфигурацией: главная линия, ветка с версиями, слияние")
