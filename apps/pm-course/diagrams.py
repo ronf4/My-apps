@@ -274,3 +274,30 @@ _sh += tx(60, 14, "Small (малые)", "m", "middle", 10) + tx(270, 14, "Large 
 _sh += tx(170, 120, "1) быстро разложить истории по размерам  2) назначить оценки группам", "m", "middle", 9)
 _sh += tx(170, 133, "3) пересортировать, если история оказалась не в той группе", "m", "middle", 9)
 SVG["affinity"] = svg(142, _sh, "Affinity Estimation: размеры XS, S, M, L, XL, малые и большие истории")
+
+# Niko-niko calendar
+_names = ["Томас", "Хавьер", "Алехандро", "Даниэль", "Карлос"]
+_days = ["Пн", "Вт", "Ср", "Чт", "Пт"]
+_m = ["nrrrr", "grngg", "gngng", "gggng", "ggggg"]
+_col = {"g": "#5fb04a", "n": "#6a9fd1", "r": "#e0614a"}
+_nk = ""
+for _c, _dn in enumerate(_days):
+    _nk += tx(110 + _c * 44, 16, _dn, "m", "middle", 10)
+for _r, _nm in enumerate(_names):
+    _yy = 34 + _r * 36
+    _nk += tx(8, _yy + 4, _nm, "", "start", 10)
+    for _c, _k in enumerate(_m[_r]):
+        _cx = 110 + _c * 44
+        _nk += '<circle cx="%d" cy="%d" r="14" fill="%s"/>' % (_cx, _yy, _col[_k])
+        _nk += '<circle cx="%d" cy="%d" r="1.8" fill="#fff"/><circle cx="%d" cy="%d" r="1.8" fill="#fff"/>' % (_cx - 5, _yy - 3, _cx + 5, _yy - 3)
+        if _k == "g":
+            _nk += '<path d="M%d %d q5 6 10 0" stroke="#fff" stroke-width="1.8" fill="none"/>' % (_cx - 5, _yy + 3)
+        elif _k == "r":
+            _nk += '<path d="M%d %d q5 -6 10 0" stroke="#fff" stroke-width="1.8" fill="none"/>' % (_cx - 5, _yy + 8)
+        else:
+            _nk += '<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="#fff" stroke-width="1.8"/>' % (_cx - 5, _yy + 6, _cx + 5, _yy + 6)
+_nk += '<circle cx="12" cy="222" r="6" fill="#5fb04a"/>' + tx(22, 225, "хорошо", "m", "start", 9)
+_nk += '<circle cx="82" cy="222" r="6" fill="#6a9fd1"/>' + tx(92, 225, "нейтрально", "m", "start", 9)
+_nk += '<circle cx="172" cy="222" r="6" fill="#e0614a"/>' + tx(182, 225, "плохо", "m", "start", 9)
+_nk += tx(8, 244, "Томас четыре дня подряд грустит: повод поговорить с ним", "m", "start", 9)
+SVG["niko"] = svg(254, _nk, "Календарь niko-niko: настроение пяти участников команды по дням недели")
